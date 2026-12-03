@@ -1,22 +1,43 @@
 # Muhammad Abdullah Ahmed: portfolio
 
-A static website in plain HTML, CSS and JavaScript. No build step, no framework, nothing to install.
+Live at **https://abdullahhh99.github.io**
 
-## Files
-- `index.html`: the whole site. All text lives here.
-- `assets/`: photo, CV (PDF, without GPA), favicon, link-preview image
-- `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll`: hosting extras
+Built with **React 19, TypeScript and Vite**. At build time the React app is pre-rendered to static HTML, so the page appears instantly and search engines can read every word; React then hydrates it in the browser for the menu, theme switch and section highlighting. A GitHub Actions workflow builds and deploys the site on every push to `main`.
 
-## Put it online with GitHub Pages (free)
-1. Sign in to GitHub as abdullahhh99 and create a new **public** repository named exactly `abdullahhh99.github.io`. Leave "Add a README" unticked.
-2. On the empty repository page, click "uploading an existing file". Drag in everything from this folder, including the `assets` folder, then click "Commit changes".
-3. Open Settings > Pages. Under "Build and deployment", set Source to "Deploy from a branch", Branch to `main` and folder to `/ (root)`, then Save.
-4. Wait one or two minutes, then open https://abdullahhh99.github.io
+## Project layout
 
-## Updating later
-- Change text: edit `index.html` on GitHub (pencil icon) and commit. The site updates in about a minute.
-- New CV: upload a file with the same name into `assets/` to replace the old one.
-- Hidden files: `.nojekyll` starts with a dot, so your file browser may hide it. The site works without it.
+```
+index.html                 HTML template: meta tags, fonts, theme script
+src/
+  data.ts                  ALL the content: profile, papers, jobs, projects, skills
+  App.tsx                  page structure
+  main.tsx                 browser entry (hydrates the pre-rendered HTML)
+  entry-server.tsx         build-time entry (renders the app to an HTML string)
+  styles.css               all styles; theme colours are the variables at the top
+  components/              Header, Section wrapper, SignalChart, Icons
+  sections/                Hero, About, Research, Experience, Projects, Skills, Education, Contact
+scripts/prerender.mjs      puts the rendered HTML into dist/index.html
+public/                    copied as-is: photo, CV, favicon, preview image, 404 page
+.github/workflows/deploy.yml   build and deploy to GitHub Pages
+```
 
-## Custom domain (optional)
-Buy a domain, add it under Settings > Pages > Custom domain, and follow GitHub's DNS instructions. Then replace `abdullahhh99.github.io` with the new domain in `index.html` (og:url, og:image, canonical), `robots.txt` and `sitemap.xml`.
+## Change the content
+
+Almost everything lives in `src/data.ts`. Add a paper to `papers`, a job to `experience`, a project to `projects`, and so on, then commit and push. The site updates in about a minute.
+
+To replace the CV or photo, put a new file with the same name in `public/assets/`.
+
+## Run it on your computer
+
+Needs Node.js 20.19 or newer.
+
+```bash
+npm install
+npm run dev        # live preview at http://localhost:5173
+npm run build      # production build into dist/
+npm run preview    # serve the production build locally
+```
+
+## Deployment
+
+Repository Settings > Pages > Build and deployment > Source must be **GitHub Actions**. Each push to `main` runs `.github/workflows/deploy.yml`; follow progress in the **Actions** tab. If a run fails, the previous version of the site stays online.
