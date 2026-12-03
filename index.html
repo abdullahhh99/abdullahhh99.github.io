@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Abdullah Ahmed | Software Engineer and AI Researcher</title>
+<meta name="description" content="Software engineer from UET Taxila working on reliable AI, mobile and network software. First author of MS-DED, an escalation detection method for customer-service AI, and co-author of three journal articles.">
+<meta name="author" content="Muhammad Abdullah Ahmed">
+<meta property="og:title" content="Muhammad Abdullah Ahmed | Software Engineer and AI Researcher">
+<meta property="og:description" content="Research, projects and experience: escalation detection in customer-service AI, adversarial robustness, Android and Flutter apps, network programming.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdullahhh99.github.io/">
+<meta property="og:image" content="https://abdullahhh99.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101826">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://abdullahhh99.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('maa-theme'); } catch (e) {}
+    if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #101826;
+    --surface: #162135;
+    --line: #273450;
+    --text: #E8ECF2;
+    --muted: #97A3B8;
+    --accent: #F0B23E;
+    --accent-ink: #101826;
+    --dot: #56627A;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    --wrap: 1120px;
+  }
+  [data-theme="light"] {
+    --bg: #F4F5F7;
+    --surface: #FFFFFF;
+    --line: #DCE1E8;
+    --text: #131C2C;
+    --muted: #566178;
+    --accent: #9A5F00;
+    --accent-ink: #FFFFFF;
+    --dot: #A9B2C2;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 17px/1.65 var(--body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 6px; z-index: 100; }
+  .skip:focus { left: 12px; }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 62px; }
+  .brand { font: 700 18px/1 var(--display); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand:hover { color: var(--text); }
+  nav.sections { display: flex; gap: 22px; margin-left: auto; }
+  nav.sections a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; }
+  nav.sections a:hover, nav.sections a.on { color: var(--text); }
+  .theme-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+    background: transparent; color: var(--text); cursor: pointer; display: grid; place-items: center; flex: none;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  .theme-btn svg { width: 18px; height: 18px; }
+  .theme-btn .sun { display: none; }
+  [data-theme="light"] .theme-btn .sun { display: block; }
+  [data-theme="light"] .theme-btn .moon { display: none; }
+  .menu-btn { display: none; }
+
+  /* Hero */
+  .hero { padding: 76px 0 64px; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 {
+    font: 800 clamp(44px, 6.6vw, 84px)/0.95 var(--display);
+    letter-spacing: -0.035em; margin: 0 0 22px;
+  }
+  .hero h1 span { display: block; }
+  .portrait { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; display: block; margin: 0 0 26px; border: 3px solid var(--accent); background: var(--surface); }
+  .hero h1 .last { color: var(--muted); font-weight: 700; }
+  .role { font: 600 19px/1.4 var(--display); margin: 0 0 18px; }
+  .intro { color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+  .intro strong { color: var(--text); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px;
+    font: 600 15px/1 var(--body); text-decoration: none; border: 1px solid var(--line); color: var(--text);
+    transition: border-color .15s, background-color .15s, color .15s;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn:hover { border-color: var(--accent); color: var(--text); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.06); color: var(--accent-ink); }
+  .profiles { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .profiles a {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-size: 14px; color: var(--muted);
+  }
+  .profiles a:hover { color: var(--text); border-color: var(--accent); }
+  .profiles svg { width: 16px; height: 16px; flex: none; }
+
+  /* Signal figure */
+  figure.signal { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 18px; }
+  .signal svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .signal .grid line { stroke: var(--line); stroke-width: 1; }
+  .signal .raw circle { fill: var(--dot); }
+  .signal .raw .spike { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .signal .thr { stroke: var(--muted); stroke-dasharray: 5 6; stroke-width: 1.2; }
+  .signal .trend { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .signal .hit { fill: var(--accent); }
+  .signal .hit-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .55; }
+  .signal text { font: 500 15px var(--body); fill: var(--muted); }
+  .signal text.strong { fill: var(--text); font-weight: 600; }
+  .signal figcaption { font-size: 14.5px; color: var(--muted); margin-top: 14px; line-height: 1.55; }
+  .signal figcaption b { color: var(--text); font-weight: 600; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .legend .l-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
+  .legend .l-line { width: 18px; height: 3px; border-radius: 2px; background: var(--accent); }
+  .legend .l-thr { width: 18px; border-top: 1.5px dashed var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .signal .trend { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 2.2s cubic-bezier(.4,.1,.2,1) .35s forwards; }
+    .js .signal .hit, .js .signal .hit-ring, .js .signal .hit-label { opacity: 0; animation: appear .5s ease 2.2s forwards; }
+    .js .signal .hit-ring { animation: appear .5s ease 2.2s forwards, pulse 2.4s ease-out 2.7s 2; transform-origin: 446.7px 100.5px; transform-box: view-box; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(2.4); opacity: 0; } }
+
+  /* Sections */
+  section.block { padding: 84px 0; border-bottom: 1px solid var(--line); }
+  .head { display: grid; grid-template-columns: 280px 1fr; gap: 48px; }
+  .head h2 { font: 700 34px/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 12px; }
+  .head .aside { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .head .aside a { color: var(--text); }
+  .body > *:first-child { margin-top: 0; }
+  h3 { font: 700 21px/1.3 var(--display); letter-spacing: -0.01em; margin: 0 0 6px; }
+  p { margin: 0 0 1em; }
+  .lead { font-size: 19px; line-height: 1.6; max-width: 36em; }
+  .muted { color: var(--muted); }
+
+  /* About */
+  .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 34px; }
+  .note { border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; }
+  .note h3 { font-size: 17px; margin-bottom: 6px; }
+  .note p { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
+  .tags li { font-size: 14px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); }
+
+  /* Publications */
+  .paper { padding: 28px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 72px 1fr; gap: 20px; }
+  .paper:first-of-type { border-top: 0; padding-top: 0; }
+  .paper .yr { font: 700 22px/1.2 var(--display); color: var(--muted); }
+  .paper h3 { font-size: 20px; }
+  .paper .authors { font-size: 15px; color: var(--muted); margin: 0 0 2px; }
+  .paper .authors b { color: var(--text); font-weight: 600; }
+  .paper .venue { font-size: 15px; font-style: italic; color: var(--muted); margin: 0 0 10px; }
+  .paper .sum { font-size: 15.5px; margin: 0 0 12px; max-width: 46em; }
+  .doi { font: 500 13.5px var(--mono); }
+  .badge { display: inline-block; font: 600 12.5px/1 var(--body); padding: 5px 9px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); margin: 0 0 10px; }
+  .paper.first { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; margin-bottom: 8px; }
+  .paper.first + .paper { border-top: 0; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 18px 0 16px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .metrics div { padding: 12px 14px; border-left: 1px solid var(--line); }
+  .metrics div:first-child { border-left: 0; }
+  .metrics b { display: block; font: 700 24px/1.1 var(--display); letter-spacing: -0.01em; }
+  .metrics span { font-size: 13px; color: var(--muted); }
+
+  /* Experience timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .timeline > li { position: relative; padding: 0 0 40px 38px; }
+  .timeline > li:last-child { padding-bottom: 0; }
+  .timeline > li::before { content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline > li.now::before { background: var(--accent); }
+  .when { font-size: 14px; color: var(--muted); margin: 0 0 4px; }
+  .where { color: var(--muted); margin: 0 0 10px; font-size: 15.5px; }
+  .points { margin: 0; padding-left: 18px; }
+  .points li { margin: 0 0 6px; max-width: 44em; }
+  .points { list-style: disc; }
+  .points li::marker { color: var(--muted); }
+
+  /* Projects */
+  .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .proj { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; }
+  .proj.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .proj .kind { font-size: 14px; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+  .proj p { font-size: 15.5px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: auto 0 0; padding-top: 10px; }
+  .stack li { font-size: 13px; padding: 3px 9px; border-radius: 6px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--muted); }
+  .links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 15px; font-weight: 600; }
+  .code-peek {
+    font: 400 13px/1.7 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin: 0; overflow-x: auto; color: var(--muted); align-self: start;
+  }
+  .code-peek .k { color: var(--accent); }
+  .code-peek .c { opacity: .7; }
+  .more { margin-top: 36px; }
+  .more h3 { font-size: 18px; margin-bottom: 12px; }
+  .rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .rows li { display: grid; grid-template-columns: 220px 1fr auto; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; font-size: 15.5px; }
+  .rows .nm { font-weight: 600; }
+  .rows .ds { color: var(--muted); }
+  .rows a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+  /* Skills */
+  dl.skills { display: grid; grid-template-columns: 200px 1fr; margin: 0; border-top: 1px solid var(--line); }
+  dl.skills dt, dl.skills dd { padding: 14px 0; border-bottom: 1px solid var(--line); margin: 0; }
+  dl.skills dt { font-weight: 600; }
+  dl.skills dd { color: var(--muted); }
+
+  /* Education */
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  .certs { list-style: none; padding: 0; margin: 0; }
+  .certs li { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .certs li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .certs li:first-child { padding-top: 0; }
+  .status { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .status.done { color: var(--accent); font-weight: 600; }
+  .bands { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+  /* Contact */
+  .contact { padding: 96px 0 72px; }
+  .contact h2 { font: 800 clamp(36px, 5vw, 60px)/1.02 var(--display); letter-spacing: -0.03em; margin: 0 0 18px; max-width: 14em; }
+  .contact .lead { color: var(--muted); }
+  .mail { font: 700 clamp(20px, 2.6vw, 30px)/1.3 var(--display); display: inline-block; margin: 10px 0 26px; word-break: break-all; }
+  .contact-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--muted); font-size: 15.5px; margin-bottom: 28px; }
+  .contact-meta span, .contact-meta a { display: inline-flex; align-items: center; gap: 8px; }
+  .contact-meta svg { width: 16px; height: 16px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+    .head { grid-template-columns: 1fr; gap: 26px; }
+    .proj.wide { grid-template-columns: 1fr; gap: 18px; }
+  }
+  @media (max-width: 820px) {
+    nav.sections {
+      display: none; position: absolute; top: 62px; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 28px 16px;
+    }
+    nav.sections.open { display: flex; }
+    nav.sections a { padding: 12px 0; font-size: 17px; border-bottom: 1px solid var(--line); }
+    nav.sections a:last-child { border-bottom: 0; }
+    .menu-btn { display: grid; margin-left: auto; }
+    .theme-btn.t { margin-left: 0; }
+    .featured, .about-cols, .edu { grid-template-columns: 1fr; }
+    .rows li { grid-template-columns: 1fr auto; }
+    .rows .ds { grid-column: 1 / -1; grid-row: 2; }
+    dl.skills { grid-template-columns: 1fr; }
+    dl.skills dt { border-bottom: 0; padding-bottom: 2px; }
+    dl.skills dd { padding-top: 0; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .hero { padding: 40px 0 48px; }
+    .portrait { width: 84px; height: 84px; margin-bottom: 20px; }
+    section.block { padding: 64px 0; }
+    .paper { grid-template-columns: 1fr; gap: 6px; }
+    .paper.first { padding: 20px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .metrics div:nth-child(3) { border-left: 0; }
+    .metrics div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .proj, .card { padding: 20px; }
+    .signal text { font-size: 21px; }
+  }
+  @media print {
+    header.top, .theme-btn, .cta { display: none; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Abdullah Ahmed</a>
+    <nav class="sections" id="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <button class="theme-btn t" id="themeBtn" aria-label="Switch between light and dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <img class="portrait" src="assets/photo.jpg" alt="Portrait of Muhammad Abdullah Ahmed" width="104" height="104">
+        <h1><span>Muhammad Abdullah</span><span class="last">Ahmed</span></h1>
+        <p class="role">Software engineer working toward reliable AI and autonomous systems</p>
+        <p class="intro">I studied Software Engineering at <strong>UET Taxila</strong> and I like building things down to the wire, from Android and Flutter apps to an HTTP server written on raw POSIX sockets. My research looks at how AI systems can make calmer, more trustworthy decisions: I'm first author of <strong>MS-DED</strong>, published in 2026, and co-author of three journal articles on adversarial robustness, digital twins and vehicle aerodynamics.</p>
+        <div class="cta">
+          <a class="btn primary" href="assets/Muhammad_Abdullah_Ahmed_CV.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            Download CV
+          </a>
+          <a class="btn" href="mailto:embeddedabdullahahmed@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email me
+          </a>
+        </div>
+        <ul class="profiles" aria-label="Profiles">
+          <li><a href="https://scholar.google.com/citations?user=Ue4-70sAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9.5l4 2.4v4.6C5 18.6 8.1 20.5 12 20.5s7-1.9 7-4V12l2-1.2V16h2V9.5L12 3z"/></svg>Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0001-5418-0284" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#A6CE39"/><path fill="#fff" d="M8.3 17.3H6.9V7.5h1.4v9.8zM7.6 5.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM10.2 7.5h3.6c3.4 0 4.9 2.5 4.9 4.9 0 2.6-2 4.9-4.9 4.9h-3.6V7.5zm1.4 8.5h2.2c3.1 0 3.6-2.3 3.6-3.6 0-2-1.3-3.6-3.7-3.6h-2.1V16z"/></svg>ORCID</a></li>
+          <li><a href="https://github.com/abdullahhh99?tab=repositories" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4 18.3 4.3 18.3 4.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/muhammad-abdullah-ahmed-embedded/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <figure class="signal" aria-labelledby="sigcap">
+        <svg viewBox="0 30 600 200" role="img" aria-label="Illustration: individual message scores bounce around while a smoothed frustration trend rises steadily. A single sharp message crosses the threshold but is ignored; the trend crossing later triggers escalation.">
+          <g class="grid">
+            <line x1="20" y1="200" x2="580" y2="200"/>
+          </g>
+          <line class="thr" x1="20" y1="101" x2="580" y2="101"/>
+          <text x="20" y="92">threshold</text>
+          <g class="raw">
+            <circle cx="20.0" cy="178.4" r="3"/><circle cx="46.7" cy="167.6" r="3"/><circle cx="73.3" cy="182.0" r="3"/><circle cx="100.0" cy="160.4" r="3"/><circle cx="126.7" cy="173.0" r="3"/><circle cx="153.3" cy="146.0" r="3"/><circle cx="180.0" cy="155.0" r="3"/><circle cx="206.7" cy="88.4" r="3"/><circle cx="233.3" cy="164.0" r="3"/><circle cx="260.0" cy="140.6" r="3"/><circle cx="286.7" cy="128.0" r="3"/><circle cx="313.3" cy="135.2" r="3"/><circle cx="340.0" cy="110.0" r="3"/><circle cx="366.7" cy="115.4" r="3"/><circle cx="393.3" cy="95.6" r="3"/><circle cx="420.0" cy="101.0" r="3"/><circle cx="446.7" cy="74.0" r="3"/><circle cx="473.3" cy="81.2" r="3"/><circle cx="500.0" cy="59.6" r="3"/><circle cx="526.7" cy="66.8" r="3"/><circle cx="553.3" cy="45.2" r="3"/><circle cx="580.0" cy="52.4" r="3"/>
+            <circle class="spike" cx="206.7" cy="88.4" r="8"/>
+          </g>
+          <text x="206.7" y="52" text-anchor="middle">one angry message</text>
+          <text x="206.7" y="70" text-anchor="middle">is not a trend</text>
+          <path class="trend" d="M20.0 178.4 L46.7 175.2 L73.3 177.2 L100.0 172.2 L126.7 172.4 L153.3 164.5 L180.0 161.6 L206.7 139.7 L233.3 147.0 L260.0 145.1 L286.7 139.9 L313.3 138.5 L340.0 130.0 L366.7 125.6 L393.3 116.6 L420.0 111.9 L446.7 100.5 L473.3 94.7 L500.0 84.2 L526.7 79.0 L553.3 68.8 L580.0 63.9"/>
+          <circle class="hit-ring" cx="446.7" cy="100.5" r="7"/>
+          <circle class="hit" cx="446.7" cy="100.5" r="6"/>
+          <text class="strong hit-label" x="580" y="134" text-anchor="end">sustained rise:</text>
+          <text class="strong hit-label" x="580" y="153" text-anchor="end">hand over to a human</text>
+          <text x="20" y="222">first message</text>
+          <text x="580" y="222" text-anchor="end">later in the conversation</text>
+        </svg>
+        <div class="legend" aria-hidden="true">
+          <span><i class="l-dot"></i>score of each message</span>
+          <span><i class="l-line"></i>smoothed frustration trend</span>
+        </div>
+        <figcaption id="sigcap">The idea behind my first-author paper, sketched. Support bots usually escalate on a single angry word. MS-DED follows how frustration <b>builds</b> across a conversation, so it hands people to a human when it matters and stays quiet when it doesn't: <b>0.30% false alarms</b> on a 3,000-message benchmark.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="block" id="about">
+    <div class="wrap head">
+      <div>
+        <h2>About</h2>
+        <p class="aside">Based in Lahore, Pakistan.<br>Open to graduate research positions in AI and autonomous systems.</p>
+      </div>
+      <div class="body">
+        <p class="lead">I came into software through mobile apps and stayed for the hard parts underneath them: how data moves across a network, how a model behaves when someone tries to fool it, and how to tell whether a system can be trusted with a decision.</p>
+        <p>During my degree I interned as an Android developer at Bitech, where I cut screen load times by about 15%, and I joined a multi-institution research group working with faculty and international co-authors. That work turned into four journal papers, including one I led from the first idea to the final benchmark. I also have a working grounding in routing and switching (OSPF, EIGRP, VLANs) and I'm preparing for CCNA, Huawei HCIA-Datacom and AWS Solutions Architect.</p>
+        <p>Right now I'm going deeper into machine learning and deep learning, and preparing for graduate study. The questions I want to work on next sit where AI meets the physical world: autonomous driving, control and systems engineering, and AI that stays reliable under pressure.</p>
+        <div class="about-cols">
+          <div class="note">
+            <h3>What I'm working toward</h3>
+            <p>A research-focused graduate programme in artificial intelligence, with an eye on autonomous systems and decision support.</p>
+          </div>
+          <div class="note">
+            <h3>How I like to work</h3>
+            <p>Build it from first principles, measure it honestly, then write it up clearly. English (IELTS Academic 7.5) and Urdu.</p>
+          </div>
+        </div>
+        <ul class="tags" aria-label="Research interests">
+          <li>Machine learning and deep learning</li>
+          <li>Autonomous driving</li>
+          <li>Control engineering</li>
+          <li>Systems engineering</li>
+          <li>Adversarial robustness</li>
+          <li>AI-based decision support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="block" id="research">
+    <div class="wrap head">
+      <div>
+        <h2>Research</h2>
+        <p class="aside">Four peer-reviewed journal articles, one as first author. Full records on <a href="https://scholar.google.com/citations?user=Ue4-70sAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0009-0001-5418-0284" target="_blank" rel="noopener">ORCID</a>.</p>
+      </div>
+      <div class="body">
+        <article class="paper first">
+          <div class="yr">2026</div>
+          <div>
+            <span class="badge">First author</span>
+            <h3>Multi-Signal Dynamic Escalation Detection Using Emotional Velocity and False-Positive Suppression in Customer Service AI</h3>
+            <p class="authors"><b>M. A. Ahmed</b>, M. U. Shams, Z. Hassan, Z. Hussain, M. J. Shams, M. R. Iqbal</p>
+            <p class="venue">European Journal of Applied Science, Engineering and Technology, 4(6), 133–145</p>
+            <p class="sum">I designed MS-DED, a pipeline that combines multilingual transformer sentiment, a threat lexicon and an exponentially weighted frustration trajectory, then suppresses false positives in context. The goal: escalate the conversations that really need a person, without flooding agents with false alarms.</p>
+            <div class="metrics" aria-label="Results on a 3,000-message benchmark">
+              <div><b>0.9953</b><span>Precision</span></div>
+              <div><b>0.9117</b><span>F1 score</span></div>
+              <div><b>0.9960</b><span>ROC-AUC</span></div>
+              <div><b>0.30%</b><span>False-alarm rate</span></div>
+            </div>
+            <a class="doi" href="https://doi.org/10.59324/ejaset.2026.4(6).12" target="_blank" rel="noopener">doi:10.59324/ejaset.2026.4(6).12</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <div class="yr">2025</div>
+          <div>
+            <h3>Incremental Development of a Framework for Mitigating Adversarial Attacks on CNN Models</h3>
+            <p class="authors">M. Nisar, N. Fayyaz, <b>M. A. Ahmed</b>, M. U. Shams, B. Fareed</p>
+            <p class="venue">Scientific Journal of Engineering Research, 1(4), 250–259</p>
+            <p class="sum">An anti-noise predictor with Fourier-domain noise accommodation that detects and limits FGSM attacks on convolutional networks, outperforming existing detection techniques on MNIST.</p>
+            <a class="doi" href="https://doi.org/10.64539/sjer.v1i4.2025.349" target="_blank" rel="noopener">doi:10.64539/sjer.v1i4.2025.349</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <div class="yr">2025</div>
+          <div>
+            <h3>Comparative Analysis on AI-Driven Human Digital Twin for Personalized and Predictive Medicine</h3>
+            <p class="authors">G. M. Din, M. U. Shams, A. N. Rahmani, A. Rehman, <b>M. A. Ahmed</b>, M. A. Shoukat</p>
+            <p class="venue">Journal of Clinical Practice and Medical Research, 1(1), 30–38</p>
+            <p class="sum">A review of human digital twin frameworks built on AI, machine learning and IoT data, covering data integration, model interoperability, validation and data security.</p>
+            <a class="doi" href="https://doi.org/10.59324/jcpmr.2025.1(1).06" target="_blank" rel="noopener">doi:10.59324/jcpmr.2025.1(1).06</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <div class="yr">2025</div>
+          <div>
+            <h3>Aerodynamic Design and Performance Evolution of Notchback Vehicles</h3>
+            <p class="authors">M. A. A. Al-Maghrebi, C. Sheng, A. Sarwar, <b>M. A. Ahmed</b></p>
+            <p class="venue">European Journal of Applied Science, Engineering and Technology, 3(5), 78–87</p>
+            <p class="sum">An analysis of CFD and experimental studies showing that notchback designs give 5–10% lower drag and 20–30% lower lift than comparable hatchback configurations.</p>
+            <a class="doi" href="https://doi.org/10.59324/ejaset.2025.3(5).06" target="_blank" rel="noopener">doi:10.59324/ejaset.2025.3(5).06</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="block" id="experience">
+    <div class="wrap head">
+      <div>
+        <h2>Experience</h2>
+        <p class="aside">Research, industry and a stint outside tech.</p>
+      </div>
+      <div class="body">
+        <ol class="timeline" reversed>
+          <li class="now">
+            <p class="when">2025 to present</p>
+            <h3>Student Researcher</h3>
+            <p class="where">Multi-institution collaboration with university faculty and international co-authors</p>
+            <ul class="points">
+              <li>Led a first-author study on escalation detection in customer-service AI, from designing the MS-DED pipeline to evaluating it on a 3,000-message benchmark. Published in EJASET, November 2026.</li>
+              <li>Co-authored three peer-reviewed journal articles in 2025 on adversarial attacks against CNNs, AI-driven human digital twins and the aerodynamics of notchback vehicles.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="when">June to September 2025</p>
+            <h3>Android Development Intern</h3>
+            <p class="where">Bitech Private Ltd, DHA Phase 2, Islamabad</p>
+            <ul class="points">
+              <li>Built Android features in Kotlin following clean architecture. Reworking how screens loaded their data brought average load times down by about 15%.</li>
+              <li>Worked with the design and development team to turn UI/UX wireframes into production code, and fixed layout and behaviour issues that showed up across devices and screen sizes.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="when">Earlier</p>
+            <h3>Social Media Management</h3>
+            <p class="where">Aurat Foundation, a Pakistani non-governmental organization</p>
+            <ul class="points">
+              <li>Managed the organization's social media pages, including preparing, scheduling and posting content.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="block" id="projects">
+    <div class="wrap head">
+      <div>
+        <h2>Projects</h2>
+        <p class="aside">Things I've built, from mobile apps to network code. Source for most of them is on <a href="https://github.com/abdullahhh99?tab=repositories" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+      <div class="body">
+        <div class="featured">
+          <article class="proj wide">
+            <div>
+              <p class="kind">Network programming</p>
+              <h3>HTTP server from scratch</h3>
+              <p>A TCP-based HTTP server in C++, written directly on the POSIX socket API with no web framework. It parses raw byte streams, builds application-layer responses itself, and handles the full socket lifecycle. Writing it is how I really learned what happens between a browser and a server.</p>
+              <ul class="stack"><li>C++</li><li>Linux</li><li>POSIX sockets</li><li>TCP/IP</li></ul>
+              <p class="muted" style="font-size:14px;margin:14px 0 0">April to August 2025</p>
+            </div>
+            <pre class="code-peek" aria-label="Socket lifecycle the server implements"><span class="c">// the lifecycle, by hand</span>
+<span class="k">socket</span>(AF_INET, SOCK_STREAM, 0);
+<span class="k">bind</span>(fd, addr, len);
+<span class="k">listen</span>(fd, backlog);
+<span class="k">for</span> (;;) {
+  client = <span class="k">accept</span>(fd, ...);
+  <span class="k">read</span>(client, buf, n);  <span class="c">// bytes in</span>
+  parse_request(buf);
+  <span class="k">write</span>(client, res, m); <span class="c">// HTTP out</span>
+  <span class="k">close</span>(client);
+}</pre>
+          </article>
+
+          <article class="proj">
+            <p class="kind">Mobile app with agentic AI</p>
+            <h3>PlantIT</h3>
+            <p>An Android app that identifies plant species from a photo and sets up a care schedule for each one. Its "plant whisperer" lets you chat with your plants, and each plant's personality shifts with its real-time health and hydration, so a thirsty cactus gets grumpy.</p>
+            <ul class="stack"><li>Flutter</li><li>Firebase</li><li>Google Gemini</li></ul>
+            <div class="links"><a href="https://github.com/abdullahhh99/PlantIT-main" target="_blank" rel="noopener">View source</a></div>
+          </article>
+
+          <article class="proj">
+            <p class="kind">Mobile app</p>
+            <h3>InternSeek: Smart Internship Finder</h3>
+            <p>A mobile app that puts university students and employers on one platform for internship listings and communication. I designed the screens and navigation so that finding a relevant internship takes only a few steps.</p>
+            <ul class="stack"><li>Flutter</li><li>Firebase</li></ul>
+            <div class="links"><a href="https://github.com/abdullahhh99/Smart-Internship-finder" target="_blank" rel="noopener">View source</a></div>
+          </article>
+
+          <article class="proj">
+            <p class="kind">Full-stack AI</p>
+            <h3>NextBot: AI chatbot</h3>
+            <p>An AI chatbot with full database integration, built on Next.js server-side rendering and Drizzle ORM over SQL. Users can set how the model responds, upload documents for it to read, and it keeps context across a conversation.</p>
+            <ul class="stack"><li>Next.js</li><li>Node.js</li><li>SQL</li><li>Drizzle ORM</li></ul>
+            <div class="links"><a href="https://github.com/abdullahhh99/Chatbot-main" target="_blank" rel="noopener">View source</a></div>
+          </article>
+
+          <article class="proj">
+            <p class="kind">Desktop app</p>
+            <h3>Tauri Gaming Assistant</h3>
+            <p>A modular desktop interface in React, assembled from custom components such as cards, carousels and spin loaders, with global application state managed through the React Context API.</p>
+            <ul class="stack"><li>Tauri</li><li>React</li><li>JavaScript</li></ul>
+            <div class="links"><a href="https://github.com/abdullahhh99/Tauri-Assistant-main" target="_blank" rel="noopener">View source</a></div>
+          </article>
+        </div>
+
+        <div class="more">
+          <h3>Also on GitHub</h3>
+          <ul class="rows">
+            <li><span class="nm">Surveyor Pro</span><span class="ds">Offline-first land surveying app for Android with GPS tracking, traverse and COGO calculations, and CSV/DXF import</span><a href="https://github.com/abdullahhh99/SurveyorPro-main" target="_blank" rel="noopener">Source</a></li>
+            <li><span class="nm">Smart Skill App</span><span class="ds">Flutter skill-learning application backed by SQLite</span><a href="https://github.com/abdullahhh99/smart_skill_app" target="_blank" rel="noopener">Source</a></li>
+            <li><span class="nm">Car Dealership Manager</span><span class="ds">Inventory web app with authenticated CRUD endpoints for cars and pending sales</span><a href="https://github.com/abdullahhh99/Automobile-Dealership-Management" target="_blank" rel="noopener">Source</a></li>
+            <li><span class="nm">Property Management System</span><span class="ds">Java and JavaFX front end over a locally hosted Oracle database</span><a href="https://github.com/abdullahhh99/Java-Full-Stack-OracleDB-main" target="_blank" rel="noopener">Source</a></li>
+            <li><span class="nm">Java Paint App</span><span class="ds">JavaFX paint program that turns flat shapes 3D by blending drop and inner shadows</span><a href="https://github.com/abdullahhh99/Java-Paint-App" target="_blank" rel="noopener">Source</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="block" id="skills">
+    <div class="wrap head">
+      <div>
+        <h2>Skills</h2>
+        <p class="aside">What I reach for, and what I'm learning now.</p>
+      </div>
+      <div class="body">
+        <dl class="skills">
+          <dt>Languages</dt><dd>Kotlin, Java, Python, C++, Dart, JavaScript and TypeScript, Rust, HTML and CSS</dd>
+          <dt>Mobile and web</dt><dd>Flutter, React, Next.js, Node.js, Express.js, Tauri, REST APIs</dd>
+          <dt>AI and automation</dt><dd>Transformer-based sentiment models, adversarial ML, LangGraph, n8n, agentic AI workflows</dd>
+          <dt>Networking</dt><dd>TCP/IP, POSIX sockets, OSPF, EIGRP, VLANs, STP, ACLs, DHCP, RAN basics</dd>
+          <dt>Data and cloud</dt><dd>PostgreSQL, MongoDB, Redis, Firebase, Drizzle ORM, Docker, Microsoft Azure, AWS, Linux, Git and GitHub</dd>
+          <dt>Research</dt><dd>Literature review, experimental design, benchmarking, manuscript preparation</dd>
+          <dt>Learning now</dt><dd>Machine learning, deep learning, AWS cloud architecture</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="block" id="education">
+    <div class="wrap head">
+      <div>
+        <h2>Education</h2>
+        <p class="aside">Degree, languages and certifications.</p>
+      </div>
+      <div class="body edu">
+        <div class="card">
+          <p class="when">August 2022 to June 2026</p>
+          <h3>BSc Software Engineering</h3>
+          <p class="where">University of Engineering and Technology (UET) Taxila, Pakistan</p>
+          <p style="font-size:15.5px;margin:0">Coursework included data structures and algorithms, object-oriented programming, database systems, software design and architecture, computer networks, and cloud computing.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px">Certifications</h3>
+          <ul class="certs">
+            <li><span>IELTS Academic, overall band 7.5<span class="bands">Listening 8.0, Reading 7.0, Writing 6.5, Speaking 7.5</span></span><span class="status done">2026</span></li>
+            <li><span>Cisco CCNA 200-301</span><span class="status">In progress</span></li>
+            <li><span>Huawei HCIA-Datacom</span><span class="status">In progress</span></li>
+            <li><span>AWS Certified Solutions Architect, Associate (SAA-C03)</span><span class="status">In progress</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let's talk about research, roles or a project.</h2>
+      <p class="lead">I'm happy to hear from supervisors, admissions teams, research groups and anyone building reliable AI. Email is the quickest way to reach me.</p>
+      <a class="mail" href="mailto:embeddedabdullahahmed@gmail.com">embeddedabdullahahmed@gmail.com</a>
+      <div class="contact-meta">
+        <a href="tel:+923336854562"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>+92 333 6854562</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Lahore, Pakistan</span>
+      </div>
+      <ul class="profiles" aria-label="Profiles">
+        <li><a href="https://scholar.google.com/citations?user=Ue4-70sAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0009-0001-5418-0284" target="_blank" rel="noopener">ORCID 0009-0001-5418-0284</a></li>
+        <li><a href="https://github.com/abdullahhh99" target="_blank" rel="noopener">GitHub @abdullahhh99</a></li>
+        <li><a href="https://www.linkedin.com/in/muhammad-abdullah-ahmed-embedded/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="assets/Muhammad_Abdullah_Ahmed_CV.pdf" download>CV (PDF)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Muhammad Abdullah Ahmed</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    var root = document.documentElement;
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('maa-theme', next); } catch (e) {}
+    });
+
+    var nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    });
+
+    var y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
+
+    if ('IntersectionObserver' in window) {
+      var links = {}, all = nav.querySelectorAll('a');
+      all.forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && links[en.target.id]) {
+            all.forEach(function (a) { a.classList.remove('on'); });
+            links[en.target.id].classList.add('on');
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+    }
+  })();
+</script>
+</body>
+</html>
